@@ -1,0 +1,1234 @@
+{
+  "config": {
+    "h_flag": 0.011,
+    "h_cyl": 0.018,
+    "h_far": 0.075,
+    "dt": 0.004,
+    "resume_ckpt": "reports/fsi2_coarse_t12p5_state.npz",
+    "t_end": 15.0,
+    "t_stats_start": 12.7,
+    "fcg_rtol": 1e-07,
+    "h4_epsilons": [
+      0.0001,
+      0.001,
+      0.005,
+      0.02
+    ]
+  },
+  "reference": {
+    "t_final": 15.0,
+    "stable": true,
+    "max_uy": 0.0833796797021824,
+    "mean_subiters": 3.0832,
+    "max_div_l2": 1.7170988022894105,
+    "mean_div_l2": 1.6116783608203755,
+    "mean_ke_fluid": 693.9970408746451,
+    "mean_e_solid": 5.905149562968242,
+    "periodic": {
+      "ux": {
+        "mean": -0.015212427246005964,
+        "amplitude": 0.012695912637248263,
+        "freq_period": 3.867866768974758,
+        "freq_fft": 3.858071530399269,
+        "n_periods": 8
+      },
+      "uy": {
+        "mean": 0.001122322695319436,
+        "amplitude": 0.08223076239469986,
+        "freq_period": 1.9290249677322089,
+        "freq_fft": 1.9290166169544511,
+        "n_periods": 3
+      },
+      "drag": {
+        "mean": 211.24146125208358,
+        "amplitude": 74.74794849305131,
+        "freq_period": 3.877006678979768,
+        "freq_fft": 3.8581120417778867,
+        "n_periods": 8
+      },
+      "lift": {
+        "mean": 1.6821278428730437,
+        "amplitude": 240.60522445706033,
+        "freq_period": 1.9309322733364112,
+        "freq_fft": 1.9290326548620205,
+        "n_periods": 4
+      }
+    },
+    "label": "ref_direct_lu",
+    "crashed": false,
+    "t_start": 12.5,
+    "wall_s": 156.2764002290005,
+    "timing": {
+      "t_total_s": 154.70026311005677,
+      "t_mesh_move_s": 3.2247439100101474,
+      "t_fluid_step1_s": 77.29381258996546,
+      "t_pressure_assemble_s": 3.246189215062259,
+      "t_pressure_setup_s": 1.554364327015719,
+      "t_pressure_solve_s": 0.1819347400105471,
+      "t_pressure_total_s": 4.982488282088525,
+      "t_fluid_step3_s": 53.20383897598913,
+      "t_fluid_forces_s": 3.846751425004186,
+      "t_solid_s": 11.33359453200137,
+      "t_coupling_s": 0.815033394997954,
+      "pressure_fraction_of_total": 0.0322073678604146,
+      "pressure_solve_plus_setup_fraction": 0.011223633574501611,
+      "total_fluid_solves": 1927.0,
+      "avg_subiters": 3.0832,
+      "avg_pressure_iters": 1.0,
+      "max_pressure_rel_res": 2.3558627832954457e-13
+    }
+  },
+  "classical_amg_cg": {
+    "t_final": 15.0,
+    "stable": true,
+    "max_uy": 0.08337819716078082,
+    "mean_subiters": 3.0608,
+    "max_div_l2": 1.717062788953599,
+    "mean_div_l2": 1.611649610349941,
+    "mean_ke_fluid": 693.9902479482498,
+    "mean_e_solid": 5.904707212739674,
+    "periodic": {
+      "ux": {
+        "mean": -0.015212445356706742,
+        "amplitude": 0.012694116384112875,
+        "freq_period": 3.8677759525810416,
+        "freq_fft": 3.8580059392465094,
+        "n_periods": 8
+      },
+      "uy": {
+        "mean": 0.001118092915727946,
+        "amplitude": 0.08222908764618336,
+        "freq_period": 1.9290207640522388,
+        "freq_fft": 1.9289883537055472,
+        "n_periods": 3
+      },
+      "drag": {
+        "mean": 211.3038363305905,
+        "amplitude": 74.74500637898007,
+        "freq_period": 3.8824229268181925,
+        "freq_fft": 3.858004875120371,
+        "n_periods": 8
+      },
+      "lift": {
+        "mean": -0.344155362564166,
+        "amplitude": 241.92103796189554,
+        "freq_period": 1.9270028383945619,
+        "freq_fft": 1.9291018793629766,
+        "n_periods": 4
+      }
+    },
+    "uy_traj_rel_l2": 9.848280825935616e-05,
+    "phase_lag_s": 0.0,
+    "label": "amg_cg_warm",
+    "crashed": false,
+    "t_start": 12.5,
+    "wall_s": 193.16540624499976,
+    "timing": {
+      "t_total_s": 190.31852729906677,
+      "t_mesh_move_s": 3.20292838606656,
+      "t_fluid_step1_s": 75.76333773598708,
+      "t_pressure_assemble_s": 3.1727855520202866,
+      "t_pressure_setup_s": 24.994313937944753,
+      "t_pressure_solve_s": 16.02986196299753,
+      "t_pressure_total_s": 44.19696145296257,
+      "t_fluid_step3_s": 51.56605312197644,
+      "t_fluid_forces_s": 3.778379121053149,
+      "t_solid_s": 11.013815444997817,
+      "t_coupling_s": 0.7970520360231603,
+      "pressure_fraction_of_total": 0.23222626866753443,
+      "pressure_solve_plus_setup_fraction": 0.21555534546816266,
+      "total_fluid_solves": 1913.0,
+      "avg_subiters": 3.0608,
+      "avg_pressure_iters": 10.0810245687402,
+      "max_pressure_rel_res": 9.97260503463479e-08
+    }
+  },
+  "guarantee_ladder": {
+    "m2_gino_rf": {
+      "L1_standalone": {
+        "label": "m2_gino_rf_L1_standalone",
+        "crashed": true,
+        "crash_reason": "SVK Newton failed to converge after 25 iters (rnorm=2.144e+05, r0=2.171e+04)",
+        "wall_s": 7.345964047000962
+      },
+      "L2_ssor3": {
+        "label": "m2_gino_rf_L2_ssor3",
+        "crashed": true,
+        "crash_reason": "SVK Newton failed to converge after 25 iters (rnorm=6.510e+02, r0=3.725e+03)",
+        "wall_s": 38.13189276199955
+      },
+      "L3_fcg": {
+        "t_final": 13.879999999999999,
+        "stable": true,
+        "max_uy": 0.08337338679970886,
+        "mean_subiters": 3.1072463768115943,
+        "max_div_l2": 1.7155101454131916,
+        "mean_div_l2": 1.6109982031127883,
+        "mean_ke_fluid": 694.006362085825,
+        "mean_e_solid": 5.8704307755258345,
+        "periodic": {
+          "ux": {
+            "mean": -0.015023557249734774,
+            "amplitude": 0.01281744451542605,
+            "freq_period": 3.8484136614905564,
+            "freq_fft": 3.8644927462894016,
+            "n_periods": 4
+          },
+          "uy": {
+            "mean": 0.0011205349722673633,
+            "amplitude": 0.08224509714938194,
+            "freq_period": 1.92901268523722,
+            "freq_fft": 1.929647707984619,
+            "n_periods": 2
+          },
+          "drag": {
+            "mean": 211.5110928133327,
+            "amplitude": 74.67510424431764,
+            "freq_period": 3.8845571208734624,
+            "freq_fft": 3.857523563486678,
+            "n_periods": 4
+          },
+          "lift": {
+            "mean": 1.4598141242614275,
+            "amplitude": 238.42113858119518,
+            "freq_period": 1.9285214790453191,
+            "freq_fft": 1.9296458094398827,
+            "n_periods": 2
+          }
+        },
+        "uy_traj_rel_l2": 8.43138552046342e-05,
+        "phase_lag_s": 0.0,
+        "label": "m2_gino_rf_L3_fcg",
+        "crashed": false,
+        "t_start": 12.5,
+        "l3_t_end": 13.88,
+        "fcg_rtol": 1e-06,
+        "fcg_hybrid_smooth": 5,
+        "wall_s": 1127.4443543399993,
+        "timing": {
+          "t_total_s": 153.7480931310347,
+          "t_mesh_move_s": 0.24379253999723005,
+          "t_fluid_step1_s": 5.817568129008578,
+          "t_pressure_assemble_s": 0.24021132202688023,
+          "t_pressure_setup_s": 3.2256788600061554,
+          "t_pressure_solve_s": 139.08772279299592,
+          "t_pressure_total_s": 142.55361297502895,
+          "t_fluid_step3_s": 3.908712712032866,
+          "t_fluid_forces_s": 0.28435463595815236,
+          "t_solid_s": 0.8764909750279912,
+          "t_coupling_s": 0.06356116398092126,
+          "pressure_fraction_of_total": 0.9271894699437668,
+          "pressure_solve_plus_setup_fraction": 0.925627100504673,
+          "total_fluid_solves": 1072.0,
+          "avg_subiters": 3.1333333333333333,
+          "avg_pressure_iters": 32.779850746268664,
+          "max_pressure_rel_res": 9.94681026463203e-07
+        }
+      }
+    },
+    "m1_hier": {
+      "L1_standalone": {
+        "label": "m1_hier_L1_standalone",
+        "crashed": true,
+        "crash_reason": "SVK Newton failed to converge after 25 iters (rnorm=2.330e+04, r0=3.145e+03)",
+        "wall_s": 55.454790448000495
+      },
+      "L2_ssor3": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08367116100610458,
+        "mean_subiters": 3.0368,
+        "max_div_l2": 1.7187524113586872,
+        "mean_div_l2": 1.6123971530089325,
+        "mean_ke_fluid": 698.7625029653348,
+        "mean_e_solid": 5.942311765683143,
+        "periodic": {
+          "ux": {
+            "mean": -0.015280880352720969,
+            "amplitude": 0.012768088881234886,
+            "freq_period": 3.870029042746427,
+            "freq_fft": 3.85989274580004,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011412050589726802,
+            "amplitude": 0.08251464608064821,
+            "freq_period": 1.9298178917837607,
+            "freq_fft": 1.9299547019049328,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 213.25743090917206,
+            "amplitude": 75.74494878792292,
+            "freq_period": 3.881547287071739,
+            "freq_fft": 3.85999304496423,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.6831308604567994,
+            "amplitude": 241.18923405362426,
+            "freq_period": 1.9284949686860131,
+            "freq_fft": 1.9299765016426809,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.010234798577856509,
+        "phase_lag_s": 0.0,
+        "label": "m1_hier_L2_ssor3",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 238.69346340499942,
+        "timing": {
+          "t_total_s": 235.50084138003876,
+          "t_mesh_move_s": 3.2082017380071193,
+          "t_fluid_step1_s": 76.34091677605647,
+          "t_pressure_assemble_s": 3.218208428010257,
+          "t_pressure_setup_s": 30.13867762701193,
+          "t_pressure_solve_s": 55.101034595014426,
+          "t_pressure_total_s": 88.45792065003661,
+          "t_fluid_step3_s": 51.70574257300905,
+          "t_fluid_forces_s": 4.0267893849759275,
+          "t_solid_s": 10.941967950988328,
+          "t_coupling_s": 0.8193023069652554,
+          "pressure_fraction_of_total": 0.37561615547389027,
+          "pressure_solve_plus_setup_fraction": 0.36195077572768003,
+          "total_fluid_solves": 1898.0,
+          "avg_subiters": 3.0368,
+          "avg_pressure_iters": 4.0,
+          "max_pressure_rel_res": 0.40138336523931784
+        }
+      },
+      "L3_fcg": {
+        "t_final": 13.879999999999999,
+        "stable": true,
+        "max_uy": 0.08338057521470331,
+        "mean_subiters": 3.136231884057971,
+        "max_div_l2": 1.7161244114977852,
+        "mean_div_l2": 1.6110035893836006,
+        "mean_ke_fluid": 693.9961931422055,
+        "mean_e_solid": 5.871111026497466,
+        "periodic": {
+          "ux": {
+            "mean": -0.015024225304230143,
+            "amplitude": 0.012820111036266985,
+            "freq_period": 3.8482383829956226,
+            "freq_fft": 3.8645379873477346,
+            "n_periods": 4
+          },
+          "uy": {
+            "mean": 0.0011212282773402915,
+            "amplitude": 0.08225129325129273,
+            "freq_period": 1.9290069251494326,
+            "freq_fft": 1.9296583609973432,
+            "n_periods": 2
+          },
+          "drag": {
+            "mean": 211.57608570788818,
+            "amplitude": 74.76383302930014,
+            "freq_period": 3.88333622274573,
+            "freq_fft": 3.8574636119662307,
+            "n_periods": 4
+          },
+          "lift": {
+            "mean": 2.001018046093563,
+            "amplitude": 239.27336539241355,
+            "freq_period": 1.9276902670707996,
+            "freq_fft": 1.9294816958017695,
+            "n_periods": 2
+          }
+        },
+        "uy_traj_rel_l2": 6.146712023748884e-05,
+        "phase_lag_s": 0.0,
+        "label": "m1_hier_L3_fcg",
+        "crashed": false,
+        "t_start": 12.5,
+        "l3_t_end": 13.88,
+        "fcg_rtol": 1e-06,
+        "fcg_hybrid_smooth": 5,
+        "wall_s": 954.4723286449971,
+        "timing": {
+          "t_total_s": 128.55418886494226,
+          "t_mesh_move_s": 0.2492517329774273,
+          "t_fluid_step1_s": 5.992521271989972,
+          "t_pressure_assemble_s": 0.24649889799547964,
+          "t_pressure_setup_s": 2.4433639780290832,
+          "t_pressure_solve_s": 114.27676548597447,
+          "t_pressure_total_s": 116.96662836199903,
+          "t_fluid_step3_s": 4.055989113985561,
+          "t_fluid_forces_s": 0.3041828460263787,
+          "t_solid_s": 0.9151305249579309,
+          "t_coupling_s": 0.07048501300596399,
+          "pressure_fraction_of_total": 0.9098624431824854,
+          "pressure_solve_plus_setup_fraction": 0.9079449724242634,
+          "total_fluid_solves": 1082.0,
+          "avg_subiters": 3.2222222222222223,
+          "avg_pressure_iters": 25.640480591497226,
+          "max_pressure_rel_res": 9.957268097141409e-07
+        }
+      }
+    },
+    "m0_ff": {
+      "L1_standalone": {
+        "label": "m0_ff_L1_standalone",
+        "crashed": true,
+        "crash_reason": "SVK Newton failed to converge after 25 iters (rnorm=2.437e+05, r0=2.625e+03)",
+        "wall_s": 8.471941190000507
+      },
+      "L2_ssor3": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08493806530614119,
+        "mean_subiters": 2.504,
+        "max_div_l2": 1.7469635313335998,
+        "mean_div_l2": 1.6238128369283713,
+        "mean_ke_fluid": 718.3064673645965,
+        "mean_e_solid": 6.055741502305572,
+        "periodic": {
+          "ux": {
+            "mean": -0.01553596941803141,
+            "amplitude": 0.01292199429938549,
+            "freq_period": 3.8833345810000117,
+            "freq_fft": 3.8732273630236915,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.001597647590060175,
+            "amplitude": 0.08334041771608101,
+            "freq_period": 1.9323673856103099,
+            "freq_fft": 1.9356622936024892,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 213.89992113171212,
+            "amplitude": 77.78191129421509,
+            "freq_period": 3.8774791397058257,
+            "freq_fft": 3.8729167677057936,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": -1.0013796026843664,
+            "amplitude": 252.54633945839487,
+            "freq_period": 1.9435837103101035,
+            "freq_fft": 1.937197444291804,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.08835852751125037,
+        "phase_lag_s": -0.007999999999999119,
+        "label": "m0_ff_L2_ssor3",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 174.84433494299992,
+        "timing": {
+          "t_total_s": 172.22868133682277,
+          "t_mesh_move_s": 2.697108162976292,
+          "t_fluid_step1_s": 63.857493193989285,
+          "t_pressure_assemble_s": 2.6303094050217624,
+          "t_pressure_setup_s": 4.687318047945155,
+          "t_pressure_solve_s": 42.58189915898947,
+          "t_pressure_total_s": 49.89952661195639,
+          "t_fluid_step3_s": 42.913920223923924,
+          "t_fluid_forces_s": 3.169051654964278,
+          "t_solid_s": 9.095491146998029,
+          "t_coupling_s": 0.5960903420145769,
+          "pressure_fraction_of_total": 0.2897283206527564,
+          "pressure_solve_plus_setup_fraction": 0.2744561291419955,
+          "total_fluid_solves": 1565.0,
+          "avg_subiters": 2.504,
+          "avg_pressure_iters": 4.0,
+          "max_pressure_rel_res": 0.7836819945898005
+        }
+      }
+    }
+  },
+  "h4_error_injection": {
+    "interface_biased": {
+      "1e-04": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08338199696586668,
+        "mean_subiters": 3.08,
+        "max_div_l2": 1.7172986221208875,
+        "mean_div_l2": 1.6116960260898676,
+        "mean_ke_fluid": 694.0086361334794,
+        "mean_e_solid": 5.9053372371265995,
+        "periodic": {
+          "ux": {
+            "mean": -0.015214029749659188,
+            "amplitude": 0.012694284457946537,
+            "freq_period": 3.867811240251119,
+            "freq_fft": 3.858019117065711,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011224860900488631,
+            "amplitude": 0.08223291075503711,
+            "freq_period": 1.9290058894490332,
+            "freq_fft": 1.928991944238959,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.46607347705302,
+            "amplitude": 74.71289663783946,
+            "freq_period": 3.87929142078846,
+            "freq_fft": 3.8580810904875076,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.242241708709358,
+            "amplitude": 240.0711013061495,
+            "freq_period": 1.9297057117707381,
+            "freq_fft": 1.9289315381600967,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.0001582419915578717,
+        "phase_lag_s": 0.0,
+        "label": "h4_interface_biased_1e-04",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 167.59373324499938,
+        "timing": {
+          "t_total_s": 163.91863820616345,
+          "t_mesh_move_s": 3.226188944958267,
+          "t_fluid_step1_s": 77.27042446100859,
+          "t_pressure_assemble_s": 3.225892342032239,
+          "t_pressure_setup_s": 9.833988481033884,
+          "t_pressure_solve_s": 0.35433790004208277,
+          "t_pressure_total_s": 13.414218723108206,
+          "t_fluid_step3_s": 53.11923557504451,
+          "t_fluid_forces_s": 4.775639706060247,
+          "t_solid_s": 11.285488237037498,
+          "t_coupling_s": 0.8274425589461316,
+          "pressure_fraction_of_total": 0.08183461545255702,
+          "pressure_solve_plus_setup_fraction": 0.06215477686107863,
+          "total_fluid_solves": 1925.0,
+          "avg_subiters": 3.08,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.0022467538495186032
+        }
+      },
+      "1e-03": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08337913603071342,
+        "mean_subiters": 3.1056,
+        "max_div_l2": 1.7171952050686663,
+        "mean_div_l2": 1.6116751876402702,
+        "mean_ke_fluid": 694.0104769129696,
+        "mean_e_solid": 5.904662292994072,
+        "periodic": {
+          "ux": {
+            "mean": -0.015211195043718397,
+            "amplitude": 0.012695274449153651,
+            "freq_period": 3.867709285746596,
+            "freq_fft": 3.8580207966864997,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011207400549433644,
+            "amplitude": 0.0822284463479036,
+            "freq_period": 1.9290309096712952,
+            "freq_fft": 1.9289897503694775,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.46012326720842,
+            "amplitude": 74.7091379356719,
+            "freq_period": 3.881708513736182,
+            "freq_fft": 3.858014737607623,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 3.5775179437448656,
+            "amplitude": 240.26056617189454,
+            "freq_period": 1.9298580645518164,
+            "freq_fft": 1.9290310968560902,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00012186779801506037,
+        "phase_lag_s": 0.0,
+        "label": "h4_interface_biased_1e-03",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 167.52161192899985,
+        "timing": {
+          "t_total_s": 163.85917284987408,
+          "t_mesh_move_s": 3.212048379942644,
+          "t_fluid_step1_s": 77.27482743302971,
+          "t_pressure_assemble_s": 3.2360985949781025,
+          "t_pressure_setup_s": 9.856667123980515,
+          "t_pressure_solve_s": 0.3528495819955424,
+          "t_pressure_total_s": 13.44561530095416,
+          "t_fluid_step3_s": 53.09388145500998,
+          "t_fluid_forces_s": 4.794429534944356,
+          "t_solid_s": 11.224967200996616,
+          "t_coupling_s": 0.8134035449966177,
+          "pressure_fraction_of_total": 0.08205592074648686,
+          "pressure_solve_plus_setup_fraction": 0.06230665350257749,
+          "total_fluid_solves": 1941.0,
+          "avg_subiters": 3.1056,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.022566934024096787
+        }
+      },
+      "5e-03": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.0833810524622739,
+        "mean_subiters": 3.1152,
+        "max_div_l2": 1.7176012801574785,
+        "mean_div_l2": 1.6117048237463008,
+        "mean_ke_fluid": 693.9917307313419,
+        "mean_e_solid": 5.9051106046695745,
+        "periodic": {
+          "ux": {
+            "mean": -0.015213247255641191,
+            "amplitude": 0.012693924242139276,
+            "freq_period": 3.867772603553708,
+            "freq_fft": 3.858040803051312,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.001122109731933954,
+            "amplitude": 0.08223194091645414,
+            "freq_period": 1.9290354608444165,
+            "freq_fft": 1.9289970396826015,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.24169993424613,
+            "amplitude": 74.85814333794453,
+            "freq_period": 3.885216249578456,
+            "freq_fft": 3.8579954336547595,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 0.8537988488152735,
+            "amplitude": 240.89345093619335,
+            "freq_period": 1.9235574168529768,
+            "freq_fft": 1.9290306447769046,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00012879809792712838,
+        "phase_lag_s": 0.0,
+        "label": "h4_interface_biased_5e-03",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 171.78860920899933,
+        "timing": {
+          "t_total_s": 168.03396917893406,
+          "t_mesh_move_s": 3.286021845997311,
+          "t_fluid_step1_s": 79.45264445891735,
+          "t_pressure_assemble_s": 3.3289827539829275,
+          "t_pressure_setup_s": 10.095947540999987,
+          "t_pressure_solve_s": 0.3625498409928696,
+          "t_pressure_total_s": 13.787480135975784,
+          "t_fluid_step3_s": 54.204965600953074,
+          "t_fluid_forces_s": 4.932279415061203,
+          "t_solid_s": 11.537062100012918,
+          "t_coupling_s": 0.8335156220164208,
+          "pressure_fraction_of_total": 0.08205174348583014,
+          "pressure_solve_plus_setup_fraction": 0.06224037575911769,
+          "total_fluid_solves": 1947.0,
+          "avg_subiters": 3.1152,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.11505160612143081
+        }
+      },
+      "2e-02": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08337631108086554,
+        "mean_subiters": 3.0816,
+        "max_div_l2": 1.7166623708445803,
+        "mean_div_l2": 1.6116430174533825,
+        "mean_ke_fluid": 693.9850447735171,
+        "mean_e_solid": 5.904827052950783,
+        "periodic": {
+          "ux": {
+            "mean": -0.01521008638514135,
+            "amplitude": 0.012693088387793556,
+            "freq_period": 3.867938619135392,
+            "freq_fft": 3.8580500330117524,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.001123281050336912,
+            "amplitude": 0.08223134989871403,
+            "freq_period": 1.9289895872361547,
+            "freq_fft": 1.9290106688471083,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.28386091774405,
+            "amplitude": 74.81665739283422,
+            "freq_period": 3.8826750044534113,
+            "freq_fft": 3.8580407426769625,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 1.1156584739484288,
+            "amplitude": 240.93015856975777,
+            "freq_period": 1.929369224315515,
+            "freq_fft": 1.9291031094684763,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00014651578737949115,
+        "phase_lag_s": 0.0,
+        "label": "h4_interface_biased_2e-02",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 168.27322585100046,
+        "timing": {
+          "t_total_s": 164.5498987670162,
+          "t_mesh_move_s": 3.232318736061643,
+          "t_fluid_step1_s": 77.67057359006685,
+          "t_pressure_assemble_s": 3.246170640017226,
+          "t_pressure_setup_s": 9.831043257012425,
+          "t_pressure_solve_s": 0.35448518495468306,
+          "t_pressure_total_s": 13.431699081984334,
+          "t_fluid_step3_s": 53.321052784925996,
+          "t_fluid_forces_s": 4.8186180270095065,
+          "t_solid_s": 11.255392760987888,
+          "t_coupling_s": 0.8202437859799829,
+          "pressure_fraction_of_total": 0.08162690577526323,
+          "pressure_solve_plus_setup_fraction": 0.06189932973698543,
+          "total_fluid_solves": 1926.0,
+          "avg_subiters": 3.0816,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.4939137790968705
+        }
+      }
+    },
+    "random_hf": {
+      "1e-04": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08337956102356188,
+        "mean_subiters": 3.112,
+        "max_div_l2": 1.7166505899032818,
+        "mean_div_l2": 1.611634008099884,
+        "mean_ke_fluid": 694.0008851786719,
+        "mean_e_solid": 5.905102702200322,
+        "periodic": {
+          "ux": {
+            "mean": -0.015212125246634501,
+            "amplitude": 0.01269285972052198,
+            "freq_period": 3.8678602392419843,
+            "freq_fft": 3.8580628094051206,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011233860652475683,
+            "amplitude": 0.08222851352102226,
+            "freq_period": 1.9290012152463902,
+            "freq_fft": 1.9290004655316064,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.58510195775398,
+            "amplitude": 74.63796295841576,
+            "freq_period": 3.883670121885527,
+            "freq_fft": 3.8580077859850967,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 0.41001445409746395,
+            "amplitude": 241.03164882450528,
+            "freq_period": 1.930062817701136,
+            "freq_fft": 1.9289970481485161,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00011230987547168474,
+        "phase_lag_s": 0.0,
+        "label": "h4_random_hf_1e-04",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 167.63755252800001,
+        "timing": {
+          "t_total_s": 164.05206311210532,
+          "t_mesh_move_s": 3.2040490160125046,
+          "t_fluid_step1_s": 77.48982813304065,
+          "t_pressure_assemble_s": 3.231366840971532,
+          "t_pressure_setup_s": 9.858368599008827,
+          "t_pressure_solve_s": 0.34838118707011745,
+          "t_pressure_total_s": 13.438116627050476,
+          "t_fluid_step3_s": 53.118811245027246,
+          "t_fluid_forces_s": 4.786756257990419,
+          "t_solid_s": 11.206190021968723,
+          "t_coupling_s": 0.8083118110153009,
+          "pressure_fraction_of_total": 0.08191373136141246,
+          "pressure_solve_plus_setup_fraction": 0.062216528048806924,
+          "total_fluid_solves": 1945.0,
+          "avg_subiters": 3.112,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.11082627732011921
+        }
+      },
+      "1e-03": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08338211351553777,
+        "mean_subiters": 3.12,
+        "max_div_l2": 1.7167569041849884,
+        "mean_div_l2": 1.6116606827543902,
+        "mean_ke_fluid": 693.9755436680648,
+        "mean_e_solid": 5.904965663780947,
+        "periodic": {
+          "ux": {
+            "mean": -0.015211849970374468,
+            "amplitude": 0.012694792438843517,
+            "freq_period": 3.8675651510810565,
+            "freq_fft": 3.858036170385668,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.001122422204574522,
+            "amplitude": 0.08223407159202475,
+            "freq_period": 1.9290318207061896,
+            "freq_fft": 1.9290030682642112,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.4169847130575,
+            "amplitude": 74.99224641809094,
+            "freq_period": 3.883115385942119,
+            "freq_fft": 3.858027458150371,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.80896250389317,
+            "amplitude": 239.66837249441238,
+            "freq_period": 1.9217195777797902,
+            "freq_fft": 1.9290380910483804,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00010364458156830359,
+        "phase_lag_s": 0.0,
+        "label": "h4_random_hf_1e-03",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 170.15631739499986,
+        "timing": {
+          "t_total_s": 166.52370737906676,
+          "t_mesh_move_s": 3.2445586109552096,
+          "t_fluid_step1_s": 78.6917092110125,
+          "t_pressure_assemble_s": 3.269303883993416,
+          "t_pressure_setup_s": 9.9969363380078,
+          "t_pressure_solve_s": 0.36115432100268663,
+          "t_pressure_total_s": 13.627394543003902,
+          "t_fluid_step3_s": 53.75306024295787,
+          "t_fluid_forces_s": 4.964601433033749,
+          "t_solid_s": 11.409628049053936,
+          "t_coupling_s": 0.8327552890496008,
+          "pressure_fraction_of_total": 0.08183456132154888,
+          "pressure_solve_plus_setup_fraction": 0.06220189798820545,
+          "total_fluid_solves": 1950.0,
+          "avg_subiters": 3.12,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 1.1058297488262836
+        }
+      },
+      "5e-02": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08340156005521975,
+        "mean_subiters": 4.9168,
+        "max_div_l2": 1.718049588259996,
+        "mean_div_l2": 1.6129570096217085,
+        "mean_ke_fluid": 693.9886074231869,
+        "mean_e_solid": 5.905760635581915,
+        "periodic": {
+          "ux": {
+            "mean": -0.015216295045142728,
+            "amplitude": 0.012696948245123348,
+            "freq_period": 3.8680226324514138,
+            "freq_fft": 3.8579839353253766,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011198640920883005,
+            "amplitude": 0.082239865665933,
+            "freq_period": 1.929061710346597,
+            "freq_fft": 1.9289582804459753,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.53840578868574,
+            "amplitude": 74.76281057141419,
+            "freq_period": 3.8811301002973284,
+            "freq_fft": 3.8580148634045432,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 1.8807798763015882,
+            "amplitude": 238.3818068375047,
+            "freq_period": 1.9280502286949215,
+            "freq_fft": 1.9290680496888286,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.0001540657225557802,
+        "phase_lag_s": 0.0,
+        "label": "h4_random_hf_5e-02",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 271.42696586199963,
+        "timing": {
+          "t_total_s": 265.81626204595705,
+          "t_mesh_move_s": 5.261235276966545,
+          "t_fluid_step1_s": 125.30705722397579,
+          "t_pressure_assemble_s": 5.202268721986911,
+          "t_pressure_setup_s": 15.79081973396569,
+          "t_pressure_solve_s": 0.5805795980031689,
+          "t_pressure_total_s": 21.57366805395577,
+          "t_fluid_step3_s": 85.66280726801779,
+          "t_fluid_forces_s": 7.790021580984103,
+          "t_solid_s": 18.178176463048658,
+          "t_coupling_s": 2.0432961790083937,
+          "pressure_fraction_of_total": 0.0811600760913036,
+          "pressure_solve_plus_setup_fraction": 0.06158915638178075,
+          "total_fluid_solves": 3073.0,
+          "avg_subiters": 4.9168,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 49.01420136516726
+        }
+      }
+    },
+    "antisym_lift_bias": {
+      "2e-02": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08338295499507706,
+        "mean_subiters": 3.0752,
+        "max_div_l2": 1.716986856511319,
+        "mean_div_l2": 1.6117322433405035,
+        "mean_ke_fluid": 694.0238769061345,
+        "mean_e_solid": 5.9056540339540735,
+        "periodic": {
+          "ux": {
+            "mean": -0.015213472808807338,
+            "amplitude": 0.012694452378917335,
+            "freq_period": 3.867607857475836,
+            "freq_fft": 3.858107218735433,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011192746273248344,
+            "amplitude": 0.0822357473803611,
+            "freq_period": 1.9290581707749657,
+            "freq_fft": 1.9290511257958174,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.9426046524779,
+            "amplitude": 74.94599325273637,
+            "freq_period": 3.8773403413207896,
+            "freq_fft": 3.8581271852456527,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.1319884669834437,
+            "amplitude": 238.71598614446077,
+            "freq_period": 1.9308242370955109,
+            "freq_fft": 1.929053868503596,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.000195577219988925,
+        "phase_lag_s": 0.0,
+        "label": "h4_antisym_lift_bias_2e-02",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 168.10834466199958,
+        "timing": {
+          "t_total_s": 164.38792229602586,
+          "t_mesh_move_s": 3.2583212059671496,
+          "t_fluid_step1_s": 77.71543458897395,
+          "t_pressure_assemble_s": 3.2165690579931834,
+          "t_pressure_setup_s": 9.777868327024407,
+          "t_pressure_solve_s": 0.360597389002578,
+          "t_pressure_total_s": 13.355034774020169,
+          "t_fluid_step3_s": 53.20850243608584,
+          "t_fluid_forces_s": 4.790519934005715,
+          "t_solid_s": 11.257540094000433,
+          "t_coupling_s": 0.8025692629726109,
+          "pressure_fraction_of_total": 0.08124097310488991,
+          "pressure_solve_plus_setup_fraction": 0.06167403039360688,
+          "total_fluid_solves": 1922.0,
+          "avg_subiters": 3.0752,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.4175796149410743
+        }
+      },
+      "1e-01": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.0833862832945379,
+        "mean_subiters": 3.1552,
+        "max_div_l2": 1.7172411339854745,
+        "mean_div_l2": 1.6117623249475939,
+        "mean_ke_fluid": 693.9920792505432,
+        "mean_e_solid": 5.906059525011004,
+        "periodic": {
+          "ux": {
+            "mean": -0.015213402050765027,
+            "amplitude": 0.012695719974475156,
+            "freq_period": 3.86806343956022,
+            "freq_fft": 3.8581012431141466,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011191477271608047,
+            "amplitude": 0.08223825860019957,
+            "freq_period": 1.9290723184681318,
+            "freq_fft": 1.9290307434422245,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.3393590009626,
+            "amplitude": 74.66389310821036,
+            "freq_period": 3.8799447289116715,
+            "freq_fft": 3.858165967107039,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": -0.6520133499905256,
+            "amplitude": 241.95130051167735,
+            "freq_period": 1.931859344180732,
+            "freq_fft": 1.9290935596677539,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00031507140544335624,
+        "phase_lag_s": 0.0,
+        "label": "h4_antisym_lift_bias_1e-01",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 173.8256056809987,
+        "timing": {
+          "t_total_s": 169.95742702598181,
+          "t_mesh_move_s": 3.363515928020206,
+          "t_fluid_step1_s": 80.28239285903692,
+          "t_pressure_assemble_s": 3.341832589047044,
+          "t_pressure_setup_s": 10.209258292970844,
+          "t_pressure_solve_s": 0.37190203903082875,
+          "t_pressure_total_s": 13.922992921048717,
+          "t_fluid_step3_s": 54.94225015596021,
+          "t_fluid_forces_s": 4.969561189915112,
+          "t_solid_s": 11.62152321900794,
+          "t_coupling_s": 0.8551907529927121,
+          "pressure_fraction_of_total": 0.08192047364261566,
+          "pressure_solve_plus_setup_fraction": 0.062257710752376266,
+          "total_fluid_solves": 1972.0,
+          "avg_subiters": 3.1552,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 2.0722681068074773
+        }
+      },
+      "2e-01": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08338565586339736,
+        "mean_subiters": 3.3328,
+        "max_div_l2": 1.7168392826220322,
+        "mean_div_l2": 1.6117865856446407,
+        "mean_ke_fluid": 693.9659238769588,
+        "mean_e_solid": 5.905586824605681,
+        "periodic": {
+          "ux": {
+            "mean": -0.015213070304475374,
+            "amplitude": 0.01269404528615415,
+            "freq_period": 3.8679389378720948,
+            "freq_fft": 3.858062644086125,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011247217429252096,
+            "amplitude": 0.08223644493558602,
+            "freq_period": 1.9290140760568089,
+            "freq_fft": 1.929027639187549,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.4187231921846,
+            "amplitude": 74.9335932294813,
+            "freq_period": 3.881337217904573,
+            "freq_fft": 3.858044069117728,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.7268213511211172,
+            "amplitude": 243.0104079941216,
+            "freq_period": 1.924659723609992,
+            "freq_fft": 1.929128393585766,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00011544513700000436,
+        "phase_lag_s": 0.0,
+        "label": "h4_antisym_lift_bias_2e-01",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 183.6657405650003,
+        "timing": {
+          "t_total_s": 179.57986749298834,
+          "t_mesh_move_s": 3.552322401996207,
+          "t_fluid_step1_s": 84.42050921092778,
+          "t_pressure_assemble_s": 3.485472367019611,
+          "t_pressure_setup_s": 10.705957830981788,
+          "t_pressure_solve_s": 0.38592219196652877,
+          "t_pressure_total_s": 14.577352389967928,
+          "t_fluid_step3_s": 58.56326177706069,
+          "t_fluid_forces_s": 5.266287703019771,
+          "t_solid_s": 12.266477764009323,
+          "t_coupling_s": 0.9336562460066489,
+          "pressure_fraction_of_total": 0.08117475858220631,
+          "pressure_solve_plus_setup_fraction": 0.061765721167944376,
+          "total_fluid_solves": 2083.0,
+          "avg_subiters": 3.3328,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 4.108505631739589
+        }
+      }
+    },
+    "scale_underpred": {
+      "2e-01": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08339993984168434,
+        "mean_subiters": 2.8784,
+        "max_div_l2": 1.7203835691845353,
+        "mean_div_l2": 1.6129258630145373,
+        "mean_ke_fluid": 694.0622798438317,
+        "mean_e_solid": 5.9033973474343435,
+        "periodic": {
+          "ux": {
+            "mean": -0.015203595744508271,
+            "amplitude": 0.012697953354463089,
+            "freq_period": 3.867659101989186,
+            "freq_fft": 3.857900386175929,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011228213040126792,
+            "amplitude": 0.08221574484283783,
+            "freq_period": 1.928991663456613,
+            "freq_fft": 1.9289434944870134,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.25113250987914,
+            "amplitude": 74.55851815294066,
+            "freq_period": 3.8799571950779534,
+            "freq_fft": 3.857996430780329,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 1.6681056890994483,
+            "amplitude": 238.2745573330369,
+            "freq_period": 1.9314334364806254,
+            "freq_fft": 1.9289841513241741,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.00044288066279641485,
+        "phase_lag_s": 0.0,
+        "label": "h4_scale_underpred_2e-01",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 160.73959023499992,
+        "timing": {
+          "t_total_s": 157.4458369718377,
+          "t_mesh_move_s": 3.1247469000136334,
+          "t_fluid_step1_s": 74.43312397590125,
+          "t_pressure_assemble_s": 3.10209303800184,
+          "t_pressure_setup_s": 9.388424891987597,
+          "t_pressure_solve_s": 0.3424238879688346,
+          "t_pressure_total_s": 12.832941817958272,
+          "t_fluid_step3_s": 50.87382331997833,
+          "t_fluid_forces_s": 4.6409301410203625,
+          "t_solid_s": 10.80183853390372,
+          "t_coupling_s": 0.7384322830621386,
+          "pressure_fraction_of_total": 0.0815070253032711,
+          "pressure_solve_plus_setup_fraction": 0.061804420917759714,
+          "total_fluid_solves": 1799.0,
+          "avg_subiters": 2.8784,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.20000000000000479
+        }
+      },
+      "5e-01": {
+        "t_final": 15.0,
+        "stable": true,
+        "max_uy": 0.08347723261411309,
+        "mean_subiters": 2.5888,
+        "max_div_l2": 1.7298760979161778,
+        "mean_div_l2": 1.6168625730908621,
+        "mean_ke_fluid": 694.3301706250404,
+        "mean_e_solid": 5.8953164540038525,
+        "periodic": {
+          "ux": {
+            "mean": -0.015171241930385857,
+            "amplitude": 0.01269002593310746,
+            "freq_period": 3.8675648912558933,
+            "freq_fft": 3.8575205654129023,
+            "n_periods": 8
+          },
+          "uy": {
+            "mean": 0.0011364914297141357,
+            "amplitude": 0.08215285438787542,
+            "freq_period": 1.92879378811971,
+            "freq_fft": 1.9288021992439868,
+            "n_periods": 3
+          },
+          "drag": {
+            "mean": 211.1290006631488,
+            "amplitude": 74.10482882344874,
+            "freq_period": 3.8817521577664578,
+            "freq_fft": 3.8576444385754085,
+            "n_periods": 8
+          },
+          "lift": {
+            "mean": 2.478224690273777,
+            "amplitude": 237.8723465553425,
+            "freq_period": 1.9307178991849931,
+            "freq_fft": 1.9288479901637163,
+            "n_periods": 4
+          }
+        },
+        "uy_traj_rel_l2": 0.0015938118627037358,
+        "phase_lag_s": 0.0,
+        "label": "h4_scale_underpred_5e-01",
+        "crashed": false,
+        "t_start": 12.5,
+        "wall_s": 144.0436704900003,
+        "timing": {
+          "t_total_s": 141.08072810894555,
+          "t_mesh_move_s": 2.7742795769700024,
+          "t_fluid_step1_s": 66.66835777794586,
+          "t_pressure_assemble_s": 2.768478210969988,
+          "t_pressure_setup_s": 8.411042804005774,
+          "t_pressure_solve_s": 0.30584584399366577,
+          "t_pressure_total_s": 11.485366858969428,
+          "t_fluid_step3_s": 45.76936476501032,
+          "t_fluid_forces_s": 4.140164903006735,
+          "t_solid_s": 9.63815886500197,
+          "t_coupling_s": 0.6050353620412352,
+          "pressure_fraction_of_total": 0.08140989214416432,
+          "pressure_solve_plus_setup_fraction": 0.06178653005864892,
+          "total_fluid_solves": 1618.0,
+          "avg_subiters": 2.5888,
+          "avg_pressure_iters": 1.0,
+          "max_pressure_rel_res": 0.5000000000000036
+        }
+      }
+    }
+  }
+}

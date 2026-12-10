@@ -1,0 +1,183 @@
+# Turek-Hron FSI benchmark: definitions and published reference values.
+#
+# PROVENANCE (read by us on 2026-12-10; transcribed from text extraction, see caveats):
+#   [TH06]  S. Turek, J. Hron. "Proposal for numerical benchmarking of fluid-structure
+#           interaction between an elastic object and laminar incompressible flow."
+#           In: Bungartz & Schaefer (eds.), Fluid-Structure Interaction, LNCSE 53, Springer 2006.
+#           Read from a third-party copy (Scribd upload, printed page numbers 246-260).
+#   [T10]   S. Turek, J. Hron, M. Razzaq, H. Wobker, M. Schaefer. "Numerical benchmarking of
+#           fluid-structure interaction: a comparison of different discretization and
+#           solution approaches." In: Bungartz, Mehl, Schaefer (eds.), LNCSE 73, Springer 2010.
+#           Read from a SciSpace-hosted copy (preprint layout, 12 pages).
+#
+# CAVEATS (must be resolved before publication):
+#   * Both copies are not the publisher's version. Numbers must be re-checked against the
+#     Springer print version by a second person (transcription_checked: false below).
+#   * [T10] contains participant tables ONLY for FSI1 (Table 2) and FSI3 (Table 3).
+#     There is NO published participant spread for FSI2 in [T10].
+#   * [TH06] internal inconsistency: point B is (0.15, 0.2) in Sec. 2.4 text but
+#     (0.2, 0.2) in Table 1. B is only used for Delta p_AB, which we do not use.
+#   * [TH06] CSM tests: gravity written as g = (0, g), g = 2; reported displacements are
+#     negative, so the body force acts in -y. We use (0, -2) and flag this as an interpretation.
+#   * Units: displacements in m, forces in N per unit depth (2D), frequencies in Hz.
+#   * Periodic quantities are "mean +/- amplitude [frequency]" with
+#     mean = (max+min)/2, amplitude = (max-min)/2 over the LAST period ([TH06] Sec. 3).
+transcription_checked: false
+
+geometry:            # [TH06] Sec 2.4 and Table 1; identical in [T10] Sec 2.4
+  L: 2.5
+  H: 0.41
+  cylinder_center: [0.2, 0.2]
+  cylinder_radius: 0.05
+  flag_length: 0.35
+  flag_thickness: 0.02
+  flag_right_bottom_corner: [0.6, 0.19]
+  point_A0: [0.6, 0.2]
+
+inflow:              # [TH06] eq. (10), (11)
+  profile: "v(0,y) = 1.5*Ubar*y*(H-y)/(H/2)^2"
+  ramp: "v(t,0,y) = v(0,y)*(1-cos(pi*t/2))/2 for t < 2, else v(0,y)"
+  outflow_note: "user choice; [TH06] sets outflow reference pressure to zero mean"
+
+forces_note: >-
+  Drag/lift are integrated over S = S1 (cylinder part in contact with fluid) U S2
+  (flag boundary in contact with fluid), outer normal w.r.t. the fluid domain [TH06] Sec 3.
+
+# Material/flow parameters, [TH06] Tables 4, 8, 12 (SI units)
+cases:
+  CFD1: {rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 0.2, rigid: true}
+  CFD2: {rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 1.0, rigid: true}
+  CFD3: {rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 2.0, rigid: true}
+  CSM1: {rho_s: 1.0e+3, nu_s: 0.4, mu_s: 0.5e+6, gravity: [0.0, -2.0], steady: true}
+  CSM2: {rho_s: 1.0e+3, nu_s: 0.4, mu_s: 2.0e+6, gravity: [0.0, -2.0], steady: true}
+  CSM3: {rho_s: 1.0e+3, nu_s: 0.4, mu_s: 0.5e+6, gravity: [0.0, -2.0], steady: false}
+  FSI1: {rho_s: 1.0e+3, nu_s: 0.4, mu_s: 0.5e+6, rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 0.2}
+  FSI2: {rho_s: 1.0e+4, nu_s: 0.4, mu_s: 0.5e+6, rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 1.0}
+  FSI3: {rho_s: 1.0e+3, nu_s: 0.4, mu_s: 2.0e+6, rho_f: 1.0e+3, nu_f: 1.0e-3, Ubar: 2.0}
+
+# ---------------------------------------------------------------------------------------
+# Reference values. Steady entries: scalars. Periodic entries: [mean, amplitude, freq].
+# ---------------------------------------------------------------------------------------
+reference:
+  CFD1: {source: "TH06 Table 5 'ref.'", drag: 14.29, lift: 1.119}
+  CFD2: {source: "TH06 Table 6 'ref.'", drag: 136.7, lift: 10.53}
+  CFD3:
+    source: "TH06 Table 7 'ref.' (dt = 0.005, level 4)"
+    drag: [439.45, 5.6183, 4.3956]
+    lift: [-11.893, 437.81, 4.3956]
+  CSM1: {source: "TH06 Table 9 'ref.'", ux: -7.187e-3, uy: -66.10e-3}
+  CSM2: {source: "TH06 Table 10 'ref'", ux: -0.4690e-3, uy: -16.97e-3}
+  CSM3:
+    source: "TH06 Table 11 'ref' (dt = 0.005, level 4)"
+    ux: [-14.305e-3, 14.305e-3, 1.0995]
+    uy: [-63.607e-3, 65.160e-3, 1.0995]
+  FSI1: {source: "TH06 Table 13 'ref.'", ux: 0.0227e-3, uy: 0.8209e-3, drag: 14.295, lift: 0.7638}
+  FSI2:
+    source: "TH06 Table 14 'ref.' (dt = 0.001, level 4)"
+    ux: [-14.58e-3, 12.44e-3, 3.8]
+    uy: [1.23e-3, 80.6e-3, 2.0]
+    drag: [208.83, 73.75, 3.8]
+    lift: [0.88, 234.2, 2.0]
+  FSI3:
+    source: "TH06 Table 15 'ref.' (dt = 0.0005, level 4)"
+    ux: [-2.69e-3, 2.53e-3, 10.9]
+    uy: [1.48e-3, 34.38e-3, 5.3]
+    drag: [457.3, 22.66, 10.9]
+    lift: [2.22, 149.78, 5.3]
+
+# FSI2 raw rows from [TH06] Table 14 (single code: monolithic ALE-FEM, Q2/P1, CN).
+# Used to derive the Phase-1 tolerance band (agreed with the user, 2026-12-10).
+# dofs per level from [TH06] Fig. 4: L2 = 19488, L3 = 76672, L4 = 304128.
+fsi2_th06_table14:
+  - {dt: 0.002, level: 2, ux: [-14.00e-3, 12.03e-3, 3.8], uy: [1.18e-3, 78.7e-3, 2.0], drag: [209.46, 72.30, 3.8], lift: [-1.18, 269.6, 2.0]}
+  - {dt: 0.002, level: 3, ux: [-14.25e-3, 12.03e-3, 3.8], uy: [1.20e-3, 79.2e-3, 2.0], drag: [202.55, 67.02, 3.8], lift: [0.71, 227.1, 2.0]}
+  - {dt: 0.002, level: 4, ux: [-14.58e-3, 12.37e-3, 3.8], uy: [1.25e-3, 80.7e-3, 2.0], drag: [201.29, 67.61, 3.8], lift: [0.97, 233.2, 2.0]}
+  - {dt: 0.001, level: 2, ux: [-14.15e-3, 12.23e-3, 3.7], uy: [1.18e-3, 78.8e-3, 1.9], drag: [210.36, 70.28, 3.7], lift: [0.80, 286.0, 1.9]}
+  - {dt: 0.001, level: 3, ux: [-13.97e-3, 12.01e-3, 3.8], uy: [1.25e-3, 79.3e-3, 2.0], drag: [203.54, 68.43, 3.8], lift: [0.41, 229.3, 2.0]}
+  - {dt: 0.001, level: 4, ux: [-14.58e-3, 12.44e-3, 3.8], uy: [1.23e-3, 80.6e-3, 2.0], drag: [208.83, 73.75, 3.8], lift: [0.88, 234.2, 2.0]}
+
+# FSI1 participant spread, [T10] Table 2 (units: u1 [m], u2 [m], FD, FL). Finest mesh per method
+# is listed first in `finest`; all rows kept for transparency. '-' entries omitted.
+fsi1_t10_table2:
+  - {method: 1, unknowns: 82722, drag: 14.2770, lift: 0.77200}
+  - {method: 1, unknowns: 322338, drag: 14.2890, lift: 0.76900}
+  - {method: 2a, unknowns: 11250, ux: 2.4800e-5, uy: 7.7800e-4}
+  - {method: 2b, unknowns: 19488, ux: 2.2821e-5, uy: 8.1957e-4, drag: 14.2382, lift: 0.76481}
+  - {method: 2b, unknowns: 29512, ux: 2.2793e-5, uy: 8.2201e-4, drag: 14.2263, lift: 0.76420}
+  - {method: 2b, unknowns: 51016, ux: 2.2733e-5, uy: 8.1867e-4, drag: 14.2408, lift: 0.76400}
+  - {method: 2b, unknowns: 93992, ux: 2.2710e-5, uy: 8.1702e-4, drag: 14.2500, lift: 0.76392}
+  - {method: 2b, unknowns: 179912, ux: 2.2700e-5, uy: 8.1609e-4, drag: 14.2561, lift: 0.76389}
+  - {method: 2b, unknowns: 351720, ux: 2.2695e-5, uy: 8.1556e-4, drag: 14.2603, lift: 0.76388}
+  - {method: 3, unknowns: 19488, ux: 2.2871e-5, uy: 8.1930e-4, drag: 14.2736, lift: 0.76175}
+  - {method: 3, unknowns: 76672, ux: 2.2774e-5, uy: 8.2042e-4, drag: 14.2918, lift: 0.76305}
+  - {method: 3, unknowns: 304128, ux: 2.2732e-5, uy: 8.2071e-4, drag: 14.2948, lift: 0.76356}
+  - {method: 3, unknowns: 1211392, ux: 2.2716e-5, uy: 8.2081e-4, drag: 14.2949, lift: 0.76370}
+  - {method: 3, unknowns: 4835328, ux: 2.2708e-5, uy: 8.2085e-4, drag: 14.2945, lift: 0.76374}
+  - {method: 3, unknowns: 19320832, ux: 2.2705e-5, uy: 8.2088e-4, drag: 14.2943, lift: 0.76375}
+  - {method: 5, unknowns: 884736, ux: 2.1270e-5, uy: 11.0800e-4, drag: 14.3179, lift: 0.85491}
+  - {method: 5, unknowns: 3538944, ux: 2.1990e-5, uy: 8.3370e-4, drag: 14.3127, lift: 0.75138}
+  - {method: 5, unknowns: 14155776, ux: 2.2160e-5, uy: 8.2010e-4, drag: 14.3815, lift: 0.75170}
+  - {method: 6, unknowns: 7059, ux: 2.5396e-5, uy: 8.8691e-4, drag: 14.2800, lift: 0.73690}
+  - {method: 6, unknowns: 19991, ux: 2.2630e-5, uy: 8.2935e-4, drag: 14.2970, lift: 0.76687}
+  - {method: 6, unknowns: 77643, ux: 2.2676e-5, uy: 8.2347e-4, drag: 14.2940, lift: 0.76545}
+  - {method: 6, unknowns: 164262, ux: 2.2680e-5, uy: 8.2310e-4, drag: 14.2940, lift: 0.76487}
+  - {method: 7, unknowns: 217500, ux: 2.2640e-5, uy: 8.2800e-4, drag: 14.3510, lift: 0.76351}
+
+# FSI3 participant table, [T10] Table 3: to be transcribed when/if the FSI3 stretch goal starts.
+fsi3_t10_table3: null
+
+# ---------------------------------------------------------------------------------------
+# Secondary FSI2 entries from independent peer-reviewed papers (read directly on 2026-12-10).
+# Used alongside [TH06] Table 14 to contextualise cross-code spread (agreed with user, 2026-12-10).
+# ---------------------------------------------------------------------------------------
+fsi2_independent_verified:
+  - source: "Karac, Tukovic, Cardiff, Ivankovic (ECCOMAS MSF 2019, OpenFOAM partitioned FV-FV)"
+    url: "https://www.scribd.com/document/437640996/FSI-paper"
+    solid_model: "2D continuum SVK (FV)"
+    ux: [-14.26e-3, 12.34e-3, 3.9]
+    uy: [1.22e-3, 80.2e-3, 1.95]
+    drag: null  # not present in extracted snippet (UNVERIFIED)
+    lift: null  # not present in extracted snippet (UNVERIFIED)
+  - source: "Caccia, Guerrero, Masarati (Meccanica 2025, DOI 10.1007/s11012-024-01798-y, Table 1-2)"
+    url: "https://unige.iris.cineca.it/retrieve/0a133a72-788a-468d-bd11-32ca5c011c46/s11012-024-01798-y.pdf"
+    solid_model: "1D MBDyn beam + OpenFOAM + preCICE (25k fluid cells; beam idealisation differs from 2D SVK)"
+    ux: [-12.86e-3, 10.05e-3, 3.84]
+    uy: [0.91e-3, 79.72e-3, 1.92]
+    drag: [209.40, 27.79, 3.84]
+    lift: [0.28, 269.73, 1.92]
+
+# ---------------------------------------------------------------------------------------
+# Rigid cylinder benchmark: Schaefer & Turek (1996), NNFM 52, Vieweg.
+# Read directly from https://www.karlin.mff.cuni.cz/~hron/NMMO403/dfg_benchmark_results.pdf
+# Domain: [0, 2.2] x [0, 0.41], cylinder center (0.2, 0.2), D = 0.1, rho = 1.0, nu = 1e-3.
+# Inflow: U(0,y) = 4*Um*y*(H-y)/H^2 (mean Ubar = 2/3 Um).
+# ---------------------------------------------------------------------------------------
+schaefer_turek_1996:
+  geometry: {L: 2.2, H: 0.41, cylinder_center: [0.2, 0.2], cylinder_radius: 0.05}
+  2D-1:
+    source: "ST96 Table 3 lower/upper bounds (Re=20 steady, Um=0.3, Ubar=0.2, rho=1, nu=1e-3)"
+    Um: 0.3
+    rho: 1.0
+    nu: 1.0e-3
+    cD: [5.5700, 5.5900]
+    cL: [0.0104, 0.0110]
+    La: [0.0842, 0.0852]
+    dP: [0.1172, 0.1176]
+  2D-2:
+    source: "ST96 Table 4 lower/upper bounds (Re=100 periodic, Um=1.5, Ubar=1.0, rho=1, nu=1e-3)"
+    Um: 1.5
+    rho: 1.0
+    nu: 1.0e-3
+    cD_max: [3.2200, 3.2400]
+    cL_max: [0.9900, 1.0100]
+    St: [0.2950, 0.3050]
+    dP: [2.4600, 2.5000]
+  2D-3:
+    source: "ST96 Table 5 lower/upper bounds (Re=0..100 unsteady sin(pi*t/8), t in [0,8])"
+    Um: 1.5
+    rho: 1.0
+    nu: 1.0e-3
+    cD_max: [2.9300, 2.9700]
+    cL_max: [0.4700, 0.4900]
+    dP_t8: [-0.1150, -0.1050]
+

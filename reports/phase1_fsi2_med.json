@@ -1,0 +1,144 @@
+{
+  "name": "fsi2_med",
+  "h_flag": 0.0085,
+  "h_cyl": 0.014,
+  "h_far": 0.06,
+  "n_p_dofs": 1839,
+  "n_v_dofs": 14232,
+  "n_s_dofs": 1228,
+  "dt": 0.004,
+  "t_end": 15.0,
+  "t_stats_start": 11.5,
+  "chunk_wall_s": 258.0889076809999,
+  "min_cell_area_overall": 1.0994102239368118e-05,
+  "max_abs_uy_mm": 82.96448721026222,
+  "stats": {
+    "ux": {
+      "mean": -0.014839568457022405,
+      "amplitude": 0.012700017429506149,
+      "freq_period": 3.8462483233546325,
+      "freq_fft": 3.8547238949238984,
+      "n_periods": 12
+    },
+    "uy": {
+      "mean": 0.0011290630447584812,
+      "amplitude": 0.08169896677805077,
+      "freq_period": 1.9273509372806061,
+      "freq_fft": 1.9273472822577649,
+      "n_periods": 6
+    },
+    "drag": {
+      "mean": 210.17221751574743,
+      "amplitude": 73.6085112761001,
+      "freq_period": 3.883728771810394,
+      "freq_fft": 3.854676213809838,
+      "n_periods": 12
+    },
+    "lift": {
+      "mean": 1.5276925850916854,
+      "amplitude": 238.51056214931327,
+      "freq_period": 1.931133077731602,
+      "freq_fft": 1.927299858251601,
+      "n_periods": 6
+    }
+  },
+  "primary_band": {
+    "ux": {
+      "mean": [
+        -0.014584999999999999,
+        -0.013965
+      ],
+      "amplitude": [
+        0.012005,
+        0.012445
+      ],
+      "freq": [
+        3.75,
+        3.8499999999999996
+      ]
+    },
+    "uy": {
+      "mean": [
+        0.00115,
+        0.0013
+      ],
+      "amplitude": [
+        0.07915000000000001,
+        0.08074999999999999
+      ],
+      "freq": [
+        1.95,
+        2.05
+      ]
+    },
+    "drag": {
+      "mean": [
+        201.285,
+        208.835
+      ],
+      "amplitude": [
+        67.015,
+        73.755
+      ],
+      "freq": [
+        3.75,
+        3.8499999999999996
+      ]
+    },
+    "lift": {
+      "mean": [
+        0.40499999999999997,
+        0.975
+      ],
+      "amplitude": [
+        227.04999999999998,
+        234.25
+      ],
+      "freq": [
+        1.95,
+        2.05
+      ]
+    }
+  },
+  "in_primary_band": {
+    "ux": {
+      "mean": false,
+      "amplitude": false,
+      "freq": true
+    },
+    "uy": {
+      "mean": false,
+      "amplitude": false,
+      "freq": false
+    },
+    "drag": {
+      "mean": false,
+      "amplitude": true,
+      "freq": false
+    },
+    "lift": {
+      "mean": false,
+      "amplitude": false,
+      "freq": false
+    }
+  },
+  "last_chunk_timing": {
+    "t_total_s": 256.23481636189535,
+    "t_mesh_move_s": 4.864279121988147,
+    "t_fluid_step1_s": 130.73655190395584,
+    "t_pressure_assemble_s": 4.569593675945725,
+    "t_pressure_setup_s": 3.5359239699228056,
+    "t_pressure_solve_s": 0.31424388099367206,
+    "t_pressure_total_s": 8.419761526862203,
+    "t_fluid_step3_s": 83.72347800301213,
+    "t_fluid_forces_s": 5.814853081001274,
+    "t_solid_s": 21.83436971502306,
+    "t_coupling_s": 0.8415230100526969,
+    "pressure_fraction_of_total": 0.03285955299287074,
+    "pressure_solve_plus_setup_fraction": 0.015025935606965532,
+    "total_fluid_solves": 1903.0,
+    "avg_subiters": 3.0448,
+    "avg_pressure_iters": 1.0,
+    "max_pressure_rel_res": 3.561385473791583e-13
+  }
+}

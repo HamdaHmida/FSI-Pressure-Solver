@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fsilp"
+version = "0.0.1"
+description = "Learned pressure solvers inside a partitioned ALE FSI solver (Turek-Hron benchmark)"
+requires-python = ">=3.11"
+# Runtime dependencies are managed by environment.yml (conda-forge), not pip.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fsi_solver*", "data*", "graphs*", "models*", "train*", "eval*", "baselines*", "common*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "dolfinx: requires the FEniCSx stack",
+    "slow: long-running verification test (excluded from default CI)",
+]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "NPY"]

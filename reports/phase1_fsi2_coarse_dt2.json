@@ -1,0 +1,58 @@
+{
+  "name": "fsi2_coarse_dt2",
+  "n_p_dofs": 1158,
+  "dt": 0.002,
+  "wall_s": 316.8504322550016,
+  "stats": {
+    "ux": {
+      "mean": -0.01504965269770371,
+      "amplitude": 0.012792076919222824,
+      "freq_period": 3.849151035428869,
+      "freq_fft": 3.8583936818122124,
+      "n_periods": 8
+    },
+    "uy": {
+      "mean": 0.001113933133145728,
+      "amplitude": 0.08235341548420078,
+      "freq_period": 1.929122805990499,
+      "freq_fft": 1.9291035734577686,
+      "n_periods": 4
+    },
+    "drag": {
+      "mean": 212.05784994446068,
+      "amplitude": 76.74700191910384,
+      "freq_period": 3.8644894169069564,
+      "freq_fft": 3.8583042585544085,
+      "n_periods": 8
+    },
+    "lift": {
+      "mean": 0.787301653008015,
+      "amplitude": 248.5576185248333,
+      "freq_period": 1.9372295354537283,
+      "freq_fft": 1.928609290251673,
+      "n_periods": 4
+    }
+  },
+  "in_primary_band": {
+    "ux": {
+      "mean": false,
+      "amplitude": false,
+      "freq": true
+    },
+    "uy": {
+      "mean": false,
+      "amplitude": false,
+      "freq": false
+    },
+    "drag": {
+      "mean": false,
+      "amplitude": false,
+      "freq": false
+    },
+    "lift": {
+      "mean": true,
+      "amplitude": false,
+      "freq": false
+    }
+  }
+}

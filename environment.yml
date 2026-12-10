@@ -1,0 +1,34 @@
+# Single source of truth for the software environment.
+# Create with:  make env   (wraps: micromamba create -f environment.yml)
+# An exact, fully pinned lock is exported to environment.lock.txt by `make lock`.
+name: fsilp
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # --- FE stack (reference FSI solver) ---
+  - fenics-dolfinx=0.11.0
+  - mpich
+  - petsc=*=real*          # real scalars, needed for the SPD pressure system
+  - gmsh>=4.11
+  - python-gmsh
+  # --- numerics / baselines ---
+  - numpy>=2
+  - scipy>=1.13
+  - pyamg>=5.2
+  - h5py
+  # --- ML (CPU build; GPU build is a drop-in swap on other hardware) ---
+  - pytorch=*=cpu*
+  # --- utilities ---
+  - pyyaml
+  - pandas
+  - matplotlib
+  - tqdm
+  # --- dev / CI ---
+  - pytest
+  - pytest-cov
+  - ruff
+  - pip
+  - pip:
+      - -e .
