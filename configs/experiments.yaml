@@ -1,13 +1,13 @@
-# Config-driven experiment suite (Phases 1-7).
-# Designed for CPU reproducibility on 2 vCPU / 7 GB RAM; scale mesh sizes, t_end, and epochs
-# via CLI overrides on GPU / HPC hardware without touching code.
+# Experiment suite configuration.
+# Designed for CPU reproducibility; scale mesh sizes, t_end, and epochs via CLI overrides
+# on GPU or HPC hardware without modifying code.
 
 seed: 42
 seeds: [0, 1, 2]
 device: cpu
 
-# Phase 1: Verification ladder + FSI2 mesh/dt convergence
-phase1:
+# Verification ladder and FSI2 mesh/dt convergence
+verification:
   fsi1:
     h_flag: 0.008
     h_cyl: 0.012
@@ -20,22 +20,22 @@ phase1:
     - {name: "M_med_dt4", h_flag: 0.0085, h_cyl: 0.014, h_far: 0.060, dt: 0.004, t_end: 13.0, t_stats_start: 9.0}
     - {name: "M_med_dt2", h_flag: 0.0085, h_cyl: 0.014, h_far: 0.060, dt: 0.002, t_end: 13.0, t_stats_start: 9.0}
 
-# Phase 2 & 3: Dataset generation (simulation-level splits; held-out param & held-out resolution!)
+# Dataset generation (simulation-level splits; held-out parameters and resolution)
 dataset:
   out_dir: data/processed/fsi_pressure_v1
   # Training simulations: vary Ubar, mu_s, rho_s across start-up + large-amplitude periodic regime
   simulations:
     - {sim_id: "train_nom",         split: "train",          regime: "startup",  Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
-    - {sim_id: "train_periodic",    split: "train",          regime: "periodic", Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.2, t_duration: 1.2, resume_ckpt: "reports/fsi2_coarse_t12p5_state.npz", every_n: 15, max_snaps: 60}
+    - {sim_id: "train_periodic",    split: "train",          regime: "periodic", Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.2, t_duration: 1.2, resume_ckpt: "results/fsi2_coarse_t12p5_state.npz", every_n: 15, max_snaps: 60}
     - {sim_id: "train_lowU",        split: "train",          regime: "startup",  Ubar: 0.7,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
     - {sim_id: "train_highU",       split: "train",          regime: "startup",  Ubar: 1.25, mu_s: 0.65e+6, rho_s: 1.0e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
     - {sim_id: "train_stiff",       split: "train",          regime: "startup",  Ubar: 1.0,  mu_s: 0.80e+6, rho_s: 0.8e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
     - {sim_id: "val_mid",           split: "val",            regime: "startup",  Ubar: 0.85, mu_s: 0.60e+6, rho_s: 0.9e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
     - {sim_id: "test_param",        split: "test_param",     regime: "startup",  Ubar: 1.15, mu_s: 0.42e+6, rho_s: 1.2e+4, h_flag: 0.011,  h_cyl: 0.018, h_far: 0.075, dt: 0.004, t_end: 1.6, every_n: 30, max_snaps: 35}
-    - {sim_id: "test_res",          split: "test_res",       regime: "periodic", Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.0085, h_cyl: 0.014, h_far: 0.060, dt: 0.004, t_end: 1.0, t_duration: 1.0, resume_ckpt: "reports/fsi2_med_t12p5_state.npz", every_n: 18, max_snaps: 40}
+    - {sim_id: "test_res",          split: "test_res",       regime: "periodic", Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.0085, h_cyl: 0.014, h_far: 0.060, dt: 0.004, t_end: 1.0, t_duration: 1.0, resume_ckpt: "results/fsi2_med_t12p5_state.npz", every_n: 18, max_snaps: 40}
     - {sim_id: "test_coarse",       split: "test_diam_low",  regime: "startup",  Ubar: 1.0,  mu_s: 0.50e+6, rho_s: 1.0e+4, h_flag: 0.016,  h_cyl: 0.026, h_far: 0.105, dt: 0.004, t_end: 1.2, every_n: 25, max_snaps: 30}
 
-# Phase 5: Models & losses
+# Models and loss functions
 training:
   epochs: 20
   lr: 4.0e-3
@@ -50,13 +50,13 @@ training:
     - {id: "m2_gino_rf", name: "m2_gino", hidden: 24, fno_layers: 3, modes_x: 10, modes_y: 5, use_mesh_refinement: true, refine_layers: 2}
   depth_sweep: [2, 4, 8, 12]
 
-# Phase 7: In-loop FSI2 (multi-period limit cycle from verified t=12.5s state) & H4 error injection
+# In-loop FSI2 evaluation (multi-period limit cycle) and H4 error injection
 inloop:
   h_flag: 0.011
   h_cyl: 0.018
   h_far: 0.075
   dt: 0.004
-  resume_ckpt: "reports/fsi2_coarse_t12p5_state.npz"
+  resume_ckpt: "results/fsi2_coarse_t12p5_state.npz"
   t_end: 15.0
   t_stats_start: 12.7
   fcg_rtol: 1.0e-7

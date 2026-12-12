@@ -1,4 +1,4 @@
-"""Generate publication-quality matplotlib figures from Phases 1-7 JSON & NPZ outputs."""
+"""Generate publication-quality matplotlib figures from benchmark and experiment outputs."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def plot_phase1_fsi2(reports: Path, fig_dir: Path) -> None:
-    c_path = reports / "fsi2_coarse_hist.npz"
-    m_path = reports / "fsi2_med_hist.npz"
+def plot_fsi2_trajectory(results_dir: Path, fig_dir: Path) -> None:
+    c_path = results_dir / "fsi2_coarse_hist.npz"
+    m_path = results_dir / "fsi2_med_hist.npz"
     if not c_path.exists() or not m_path.exists():
         return
     hc = np.load(c_path)
@@ -26,7 +26,7 @@ def plot_phase1_fsi2(reports: Path, fig_dir: Path) -> None:
     axes[0].axhline(1.23 + 80.6, color="k", ls="--", lw=0.9, label="TH06 L4 ref (+1.23 ± 80.6 mm)")
     axes[0].axhline(1.23 - 80.6, color="k", ls="--", lw=0.9)
     axes[0].set_ylabel("Tip $u_y$ [mm]")
-    axes[0].set_title("Phase 1 Verification: Turek–Hron FSI2 Self-Excited Limit Cycle")
+    axes[0].set_title("Turek–Hron FSI2 Self-Excited Limit Cycle Verification")
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(fontsize=8, loc="upper left")
 
@@ -40,11 +40,11 @@ def plot_phase1_fsi2(reports: Path, fig_dir: Path) -> None:
     axes[1].legend(fontsize=8, loc="lower left")
 
     fig.tight_layout()
-    fig.savefig(fig_dir / "phase1_fsi2_trajectory.png", dpi=160)
+    fig.savefig(fig_dir / "fsi2_trajectory.png", dpi=160)
     plt.close(fig)
 
 
-def plot_phase2_profiling(prof_path: Path, fig_dir: Path) -> None:
+def plot_solver_profiling(prof_path: Path, fig_dir: Path) -> None:
     if not prof_path.exists():
         return
     data = json.loads(prof_path.read_text())["profiles"]
@@ -77,11 +77,11 @@ def plot_phase2_profiling(prof_path: Path, fig_dir: Path) -> None:
         ax.set_ylim(0, 105)
     axes[-1].legend(fontsize=8, loc="upper right")
     fig.tight_layout()
-    fig.savefig(fig_dir / "phase2_profiling.png", dpi=160)
+    fig.savefig(fig_dir / "solver_profiling.png", dpi=160)
     plt.close(fig)
 
 
-def plot_phase6_hypotheses(res_path: Path, fig_dir: Path) -> None:
+def plot_apriori_hypotheses(res_path: Path, fig_dir: Path) -> None:
     if not res_path.exists():
         return
     res = json.loads(res_path.read_text())
@@ -109,7 +109,7 @@ def plot_phase6_hypotheses(res_path: Path, fig_dir: Path) -> None:
         ax.grid(True, alpha=0.3)
         ax.legend(fontsize=8)
         fig.tight_layout()
-        fig.savefig(fig_dir / "phase6_h1_depth_diameter.png", dpi=160)
+        fig.savefig(fig_dir / "h1_depth_diameter.png", dpi=160)
         plt.close(fig)
 
     # 2. H2: Spectral-band errors across models (L1 standalone & L2 +3 SSOR side by side)
@@ -140,11 +140,11 @@ def plot_phase6_hypotheses(res_path: Path, fig_dir: Path) -> None:
             ax.legend(fontsize=8)
         fig.suptitle("H1, H2 & H3: Eigenmode Error Breakdown on Held-Out FSI Mesh (test_param)")
         fig.tight_layout()
-        fig.savefig(fig_dir / "phase6_h2_spectral_bands.png", dpi=160)
+        fig.savefig(fig_dir / "h2_spectral_bands.png", dpi=160)
         plt.close(fig)
 
 
-def plot_phase7_h4(p7_path: Path, fig_dir: Path) -> None:
+def plot_inloop_sensitivity(p7_path: Path, fig_dir: Path) -> None:
     if not p7_path.exists():
         return
     res = json.loads(p7_path.read_text())
@@ -197,18 +197,18 @@ def plot_phase7_h4(p7_path: Path, fig_dir: Path) -> None:
     ax.grid(True, which="both", alpha=0.3)
     ax.legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
-    fig.savefig(fig_dir / "phase7_h4_sensitivity.png", dpi=160)
+    fig.savefig(fig_dir / "h4_error_sensitivity.png", dpi=160)
     plt.close(fig)
 
 
 def main() -> None:
-    reports = Path("reports")
-    fig_dir = reports / "figures"
+    results_dir = Path("results")
+    fig_dir = Path("assets")
     fig_dir.mkdir(parents=True, exist_ok=True)
-    plot_phase1_fsi2(reports, fig_dir)
-    plot_phase2_profiling(reports / "phase2_profiling.json", fig_dir)
-    plot_phase6_hypotheses(reports / "phase4_5_6_results.json", fig_dir)
-    plot_phase7_h4(reports / "phase7_inloop.json", fig_dir)
+    plot_fsi2_trajectory(results_dir, fig_dir)
+    plot_solver_profiling(results_dir / "profiling.json", fig_dir)
+    plot_apriori_hypotheses(results_dir / "apriori_results.json", fig_dir)
+    plot_inloop_sensitivity(results_dir / "inloop_results.json", fig_dir)
     print(f"Figures written to {fig_dir}")
 
 

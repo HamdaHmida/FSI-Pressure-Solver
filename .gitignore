@@ -1,0 +1,27 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Packaging / build artifacts
+*.egg-info/
+dist/
+build/
+
+# Large generated datasets & checkpoints
+data/processed/
+results/checkpoints/
+results/runs/
+*.h5
+*.pt
+*.npz
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

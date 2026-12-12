@@ -10,11 +10,11 @@ Examples
 
 3. Run FSI2 with our trained Hierarchical GNN (M1) accelerating Flexible CG (Level 3):
    python scripts/run_fsi.py --case FSI2 --solver m1_fcg --mesh coarse \\
-       --resume-ckpt reports/fsi2_coarse_t12p5_state.npz --t-end 13.0 --rtol 1e-6
+       --resume-ckpt results/fsi2_coarse_t12p5_state.npz --t-end 13.0 --rtol 1e-6
 
 4. Run FSI2 with trained GINO + mesh refinement (M2) as a one-shot warm start to CG:
    python scripts/run_fsi.py --case FSI2 --solver m2_warmstart_cg --mesh coarse \\
-       --resume-ckpt reports/fsi2_coarse_t12p5_state.npz --t-end 13.0 --rtol 1e-7
+       --resume-ckpt results/fsi2_coarse_t12p5_state.npz --t-end 13.0 --rtol 1e-7
 """
 
 from __future__ import annotations
@@ -27,13 +27,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from baselines.solvers import amg_cg_solve, cg_solve, ic_cg_solve
-from common.benchmark import load_benchmark, periodic_stats
-from common.config import load_config
-from fsi_solver.fsi import PartitionedFSISolver
-from fsi_solver.meshes import build_turek_hron_meshes
-from models.guarantee import LearnedPressureSolver
-from train.trainer import build_model
+from fsilp.baselines.solvers import amg_cg_solve, cg_solve, ic_cg_solve
+from fsilp.common.benchmark import load_benchmark, periodic_stats
+from fsilp.common.config import load_config
+from fsilp.fsi_solver.fsi import PartitionedFSISolver
+from fsilp.fsi_solver.meshes import build_turek_hron_meshes
+from fsilp.models.guarantee import LearnedPressureSolver
+from fsilp.train.trainer import build_model
 
 MESH_PRESETS = {
     "coarse": (0.011, 0.018, 0.075),
@@ -67,9 +67,9 @@ SOLVER_CHOICES = [
 ]
 
 DEFAULT_CKPTS = {
-    "m0": "reports/checkpoints/m0_ff_best.pt",
-    "m1": "reports/checkpoints/m1_hier_best.pt",
-    "m2": "reports/checkpoints/m2_gino_rf_best.pt",
+    "m0": "results/checkpoints/m0_ff_best.pt",
+    "m1": "results/checkpoints/m1_hier_best.pt",
+    "m2": "results/checkpoints/m2_gino_rf_best.pt",
 }
 
 
@@ -106,7 +106,7 @@ def build_pressure_solver(
     ckpt_path = Path(checkpoint if checkpoint else DEFAULT_CKPTS[prefix])
     if not ckpt_path.exists():
         raise FileNotFoundError(
-            f"Checkpoint not found at {ckpt_path}. Pass --checkpoint <path> or run Phase 5 training first."
+            f"Checkpoint not found at {ckpt_path}. Pass --checkpoint <path> or run scripts/train.py first."
         )
     payload = torch.load(ckpt_path, map_location=device, weights_only=False)
     model, mtype = build_model(payload["model_cfg"])

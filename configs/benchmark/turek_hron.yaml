@@ -86,7 +86,7 @@ reference:
     lift: [2.22, 149.78, 5.3]
 
 # FSI2 raw rows from [TH06] Table 14 (single code: monolithic ALE-FEM, Q2/P1, CN).
-# Used to derive the Phase-1 tolerance band (agreed with the user, 2026-12-10).
+# Used to derive the primary FSI2 discretization tolerance band.
 # dofs per level from [TH06] Fig. 4: L2 = 19488, L3 = 76672, L4 = 304128.
 fsi2_th06_table14:
   - {dt: 0.002, level: 2, ux: [-14.00e-3, 12.03e-3, 3.8], uy: [1.18e-3, 78.7e-3, 2.0], drag: [209.46, 72.30, 3.8], lift: [-1.18, 269.6, 2.0]}

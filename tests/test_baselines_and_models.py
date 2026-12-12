@@ -1,4 +1,4 @@
-"""Unit tests for Phase 4 classical baselines, FCG, Phase 5 models (M0/M1/M2), and losses."""
+"""Unit tests for classical baselines, FCG, neural pressure models (M0/M1/M2), and losses."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import pytest
 import scipy.sparse as sp
 import torch
 
-from baselines.solvers import (
+from fsilp.baselines.solvers import (
     amg_cg_solve,
     benchmark_classical_baselines,
     cg_solve,
@@ -18,11 +18,11 @@ from baselines.solvers import (
     jacobi_solve,
     ssor_smooth,
 )
-from graphs.features import build_matrix_graph, graph_diameter
-from models.gino import GINOPressureModel
-from models.gnn import HierarchicalGNN, MatrixGraphGNN
-from models.guarantee import LearnedPressureSolver, prepare_model_batch
-from models.losses import compute_loss
+from fsilp.graphs.features import build_matrix_graph, graph_diameter
+from fsilp.models.gino import GINOPressureModel
+from fsilp.models.gnn import HierarchicalGNN, MatrixGraphGNN
+from fsilp.models.guarantee import LearnedPressureSolver, prepare_model_batch
+from fsilp.models.losses import compute_loss
 
 
 def _make_2d_poisson_system(nx: int = 12, ny: int = 8):
