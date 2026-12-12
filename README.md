@@ -24,7 +24,7 @@ Full experimental methodology, tables, and analysis are documented in [`Report/f
 ### 1. Moving-Mesh Profiling & Amdahl Bound
 - In 2D Taylor–Hood $P_2/P_1$ IPCS ($N_v \approx 7.8 N_p$), the pressure Poisson step accounts for **3.5%–9.4%** of total FSI runtime (`1.2%–7.2%` setup + solve) at $N_p \le 4{,}265$, imposing a **$\le 1.08\times$ end-to-end FSI speedup bound** in this 2D discretization.
 - Because the ALE mesh deforms on every coupling sub-iteration, linear solver setup does not amortize: factorization and hierarchy setup consume **89%–93%** of `petsc_lu` time and **50%–52%** of Hypre BoomerAMG time.
-- On 2D CPU ($N_p = 1{,}158\text{--}1{,}839$), sparse direct LU (`5.22–8.44 ms`) and warm-started PyAMG-CG (`21.3–26.5 ms`, `9–11` iterations) remain faster on wall-clock than eager PyTorch CPU neural solvers (`23.9–76.2 ms` standalone; `1.43–3.51 s` for Level-3 FCG). Wall-clock break-even requires GPU-compiled inference and 3D or large-$N_p$ regimes where direct LU scales as $O(N_p^2)$.
+- On 2D CPU ($N_p = 1{,}158\text{--}1{,}839$), sparse direct LU (`5.22–8.44 ms`) and warm-started PyAMG-CG (`21.3–26.5 ms`, `9–11` iterations) remain faster on wall-clock than eager PyTorch CPU neural solvers (`23.9–76.2 ms` standalone; `1.43–3.51 s` for Level-3 FCG). Moving to a GPU accelerates neural inference by **up to `15.8×`** (see Section 4 below), though host-side moving-mesh geometry rebuilds and Krylov round-trips still prevent net end-to-end speedup at 2D $N_p \le 11{,}313$.
 
 ### 2. Hypotheses Summary (H1–H4)
 
@@ -50,6 +50,32 @@ Full experimental methodology, tables, and analysis are documented in [`Report/f
 
 <p align="center">
   <img src="assets/h2_spectral_bands.png" alt="Spectral error breakdown across models M0, M1, M2" width="840"/>
+</p>
+
+### 4. CPU vs. GPU Speedup Analysis (Core i5-10300H vs. GTX 1650)
+
+All classical solvers (`PETSc` LU / GAMG / BoomerAMG / ICC, `SciPy` SuperLU / CG / IC-CG, `PyAMG`) and all five neural architectures were benchmarked on CPU (1-thread & 4-thread Intel Core i5-10300H) vs. GPU (NVIDIA GeForce GTX 1650, 4 GB) across four moving-mesh FSI2 scales up to `xfine` ($N_p = 11{,}313$). Full breakdown in [`Report/cpu_vs_gpu_report.md`](Report/cpu_vs_gpu_report.md).
+
+| Method | Device | `coarse` ($1{,}158$) [ms] | `xfine` ($11{,}313$) [ms] | GPU Speedup vs. 1T / 4T CPU (`xfine`) |
+|---|---|---:|---:|---:|
+| **`petsc_lu`** | CPU | **`0.59`** | `23.61` | — |
+| **`petsc_cg_gamg`** (`1e-7`) | CPU | `1.38` | **`12.50`** | — |
+| `amg_cg_warm` (PyAMG, `1e-7`) | CPU | `10.95` | `48.92` | — |
+| `m2_gino` (pure NN forward) | GPU | `3.00` | **`9.15`** | **15.2× / 10.1×** |
+| `m2_gino_rf` (pure NN forward) | GPU | `3.92` | `13.00` | **12.6× / 9.9×** |
+| `m0_ff` (L1 standalone, end-to-end) | GPU | `4.85` | **`22.70`** | **6.5× / 5.4×** |
+| `m2_gino_rf` (L1 standalone, end-to-end) | GPU | `17.20` | `124.03` | **2.5× / 1.9×** |
+| `m1_hier` (L3 FCG, `1e-6`) | GPU | `243.1` | `699.3` | **12.3× / 8.9×** |
+| `m2_gino_rf` (L3 FCG, `1e-6`) | GPU | `164.7` | `922.4` | **13.1× / 8.7×** |
+
+**Key Speedup Insights:**
+- **Raw GPU compute wins clearly at larger meshes**: Pure GPU inference reaches **12.4×–15.8×** speedup over 1-thread CPU (**9.3×–10.1×** vs. 4-thread CPU) on `xfine`—and up to **26.9×** on wider GINO models (`hidden=128`, grid `96×32`)—making `m2_gino`'s forward pass (`9.15 ms`) faster than `petsc_lu` (`23.61 ms`) and competitive with `petsc_cg_gamg` (`12.50 ms`). Per-epoch training is also **1.7×–3.2× faster** on GPU even at `coarse` batch size 1.
+- **GINO's end-to-end bottleneck is CPU geometry rebuild, not neural inference**: On `xfine`, rebuilding GINO's moving-mesh radius graph and SDF on CPU (`build_gino_geometry()`) takes **`108–110 ms`** (`~89%` of GPU L1 runtime), erasing the GPU forward-pass gain (`124.0 ms` vs. `12.50 ms` for `petsc_cg_gamg`). Without that KD-tree overhead, plain `m0_ff` L1 on GPU (`22.70 ms`) slightly beats `petsc_lu` (`23.61 ms`), though standalone L1 diverges in-loop.
+- **Guaranteed Level-3 FCG remains host-roundtrip bound**: GPU cuts Level-3 FCG time by **8.0×–15.4×** on `xfine` (`12.1 s → 0.92 s` for `m2_gino_rf`), yet 30–60 outer Krylov iterations with CPU↔GPU residual transfers and CPU SSOR sweeps still trail `petsc_cg_gamg` by **56×–74×**.
+- **Path to net GPU speedup**: Pull GINO back to the fixed ALE reference mesh $\Omega_f^0$ (building the radius graph once instead of every sub-iteration, or using a GPU neighbor search), move the Krylov + smoother loop entirely onto GPU, and target 3D / $N_p \ge 10^5$ meshes where classical setup costs grow steeply.
+
+<p align="center">
+  <img src="assets/cpu_vs_gpu_speedup.png" alt="CPU vs GPU pressure-solver speedup benchmark across moving-mesh ALE FSI2 scales" width="880"/>
 </p>
 
 ---
@@ -116,7 +142,10 @@ python scripts/train.py --config configs/experiments.yaml
 # 4. In-loop FSI2 guarantee ladder (L1/L2/L3) & H4 controlled error injection
 python scripts/evaluate_inloop.py --config configs/experiments.yaml
 
-# 5. Figures & FSI2 limit-cycle animation
+# 5. CPU vs. GPU solver benchmark across mesh scales (coarse -> xfine)
+python scripts/benchmark_cpu_vs_gpu.py --stage all
+
+# 6. Figures & FSI2 limit-cycle animation
 python scripts/make_figures.py
 python scripts/make_gif.py
 ```
@@ -150,6 +179,7 @@ python scripts/make_gif.py
 All written documentation and technical reports live in [`Report/`](Report/):
 
 - **Research Report**: [`Report/final_report.md`](Report/final_report.md)
+- **CPU vs. GPU Speedup Benchmark**: [`Report/cpu_vs_gpu_report.md`](Report/cpu_vs_gpu_report.md)
 - **Solver Verification Report (FSI1 & FSI2 convergence)**: [`Report/verification_report.md`](Report/verification_report.md)
 - **Moving-Mesh Profiling & Speedup Ceiling**: [`Report/profiling_report.md`](Report/profiling_report.md)
 - **Dataset Card**: [`Report/dataset_card.md`](Report/dataset_card.md)

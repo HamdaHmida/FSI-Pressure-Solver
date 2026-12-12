@@ -52,3 +52,35 @@
 - **Pressure-step tolerance target**: $\text{rel. res.} \le 10^{-7}$ (matching PETSc AMG/GAMG iterative baseline accuracy; direct LU achieves $\sim 10^{-12}$).
 - **Pressure-step cost target (break-even)**: End-to-end pressure step time (graph/feature prep + inference + smoothing/FCG) below the best classical solver at the same accuracy on identical hardware.
 - **Coupled FSI2 fidelity target**: Tip displacement `uy` amplitude and frequency within **2%** of the reference direct-LU FSI2 solver over multi-period runs, drag/lift mean and amplitude within **2%**, no blow-up/mesh inversion, and divergence norm controlled at reference scale.
+
+---
+
+## CPU vs. GPU Speedup Measurements (Intel Core i5-10300H vs. NVIDIA GTX 1650)
+
+To directly test whether GPU acceleration closes the gap with classical solvers across larger meshes, all classical PETSc/SciPy/PyAMG solvers and all five neural architectures (`m0_ff`, `m0_rec`, `m1_hier`, `m2_gino`, `m2_gino_rf`) were benchmarked on an **Intel Core i5-10300H (1-thread & 4-thread CPU)** and an **NVIDIA GeForce GTX 1650 (4 GB VRAM, CUDA 13.2)** from `coarse` ($N_p = 1{,}158$) up to `xfine` ($N_p = 11{,}313$). Full tables and methodology are in [cpu_vs_gpu_report.md](cpu_vs_gpu_report.md) (`results/cpu_vs_gpu_benchmark.json`, `scripts/benchmark_cpu_vs_gpu.py`).
+
+![CPU vs GPU Pressure-Solver Speedup](../assets/cpu_vs_gpu_speedup.png)
+
+### Extended Classical vs. Neural GPU Scaling (`coarse` 1.2k $\to$ `xfine` 11.3k DOFs)
+
+| Solver | Device | `coarse` ($N_p=1{,}158$) Total [ms] | `fine` ($N_p=4{,}265$) Total [ms] | `xfine` ($N_p=11{,}313$) Total [ms] | GPU Speedup vs. 1T / 4T CPU (`xfine`) |
+|---|---|---:|---:|---:|---:|
+| **`petsc_lu`** | CPU | **`0.59`** | **`4.42`** | `23.61` | — |
+| **`petsc_cg_gamg`** (`1e-7`) | CPU | `1.38` | `4.63` | **`12.50`** | — |
+| `petsc_cg_hypre` (`1e-7`) | CPU | `3.38` | `11.39` | `30.24` | — |
+| SciPy `direct_lu` | CPU | `2.82` | `12.47` | `39.73` | — |
+| PyAMG `amg_cg_warm` (`1e-7`) | CPU | `10.95` | `20.23` | `48.92` | — |
+| `m0_ff` (pure NN forward) | GPU | `2.72` | `4.39` | `11.03` | **12.4× / 10.1×** |
+| `m2_gino` (pure NN forward) | GPU | `3.00` | `4.07` | **`9.15`** | **15.2× / 10.1×** |
+| `m2_gino_rf` (pure NN forward) | GPU | `3.92` | `5.55` | `13.00` | **12.6× / 9.9×** |
+| `m0_ff` (**L1 standalone**, end-to-end) | GPU | `4.85` | `9.35` | **`22.70`** | **6.5× / 5.4×** |
+| `m2_gino_rf` (**L1 standalone**, end-to-end) | GPU | `17.20` | `49.06` | `124.03` | **2.5× / 1.9×** |
+| `m2_gino_rf` (**WarmStart-CG**, `1e-7`) | GPU | `23.30` | `70.48` | `205.21` | **1.8× / 1.5×** |
+| `m1_hier` (**L3 FCG**, `1e-6`) | GPU | `243.1` | `462.4` | `699.3` | **12.3× / 8.9×** |
+| `m2_gino_rf` (**L3 FCG**, `1e-6`) | GPU | `164.7` | `419.0` | `922.4` | **13.1× / 8.7×** |
+
+### Updated Speedup Findings & Bottleneck Diagnosis
+1. **Classical crossover at `xfine` ($N_p = 11{,}313$)**: Direct LU factorization (`petsc_lu`) climbs superlinearly to `23.61 ms` (`22.68 ms` setup), allowing PETSc algebraic multigrid (`petsc_cg_gamg`, `12.50 ms`, `9.0` iterations) to overtake direct LU by nearly **2×**.
+2. **Pure neural inference scales strongly on GPU**: On `xfine`, GPU accelerates pure forward passes by **12.4×–15.8×** vs. 1-thread CPU (**9.3×–10.1×** vs. 4-thread CPU), bringing `m2_gino` (`9.15 ms`) and `m2_gino_rf` (`13.00 ms`) below `petsc_lu` (`23.61 ms`) and close to `petsc_cg_gamg` (`12.50 ms`). Wider GINO models (`hidden=128`, grid `96×32`) reach **26.9×** vs. 1T CPU (**12.0×** vs. 4T CPU). Training throughput also improves **1.7×–3.2×** on GPU even at `coarse` batch size 1.
+3. **Why GINO still loses end-to-end on moving meshes**: On `xfine`, rebuilding GINO's radius graph and SDF on CPU (`build_gino_geometry()`) consumes **`108–110 ms`** (`88%–90%` of GPU L1 latency) — an order of magnitude slower than the `9.15–13.00 ms` GPU forward pass. By contrast, `m0_ff` (`11.5 ms` graph setup) achieves `22.70 ms` total GPU L1 time, slightly edging out `petsc_lu` (`23.61 ms`) on `xfine`, though standalone L1 diverges in-loop.
+4. **Guaranteed Level-3 FCG on GPU**: GPU slashes Level-3 FCG wall-clock time by **8.0×–15.4×** over CPU on `xfine` (`12.1 s → 0.92 s` for `m2_gino_rf`), yet 30–60 Krylov iterations with CPU↔GPU residual transfers and CPU SSOR smoothing still remain **56×–74× slower** than `petsc_cg_gamg` (`12.50 ms`). Unlocking net GPU speedup requires eliminating per-step CPU geometry rebuilds (e.g. reference-mesh ALE pull-back or GPU neighbor search) and keeping the Krylov/smoother loop entirely GPU-resident.

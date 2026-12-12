@@ -31,6 +31,11 @@ from fsilp.models.gino import build_gino_geometry
 from fsilp.models.gnn import build_amg_coarsening_levels
 
 
+def _sync_device(device: str) -> None:
+    if str(device).startswith("cuda") and torch.cuda.is_available():
+        torch.cuda.synchronize()
+
+
 def prepare_model_batch(
     A: sp.csr_matrix,
     b: np.ndarray,
@@ -153,6 +158,7 @@ class LearnedPressureSolver:
             }
 
         # Graph / hierarchy / GINO radius-graph construction counts honestly as setup time!
+        _sync_device(self.device)
         t0 = time.perf_counter()
         batch, scale, cached_geom = prepare_model_batch(
             A,
@@ -166,6 +172,7 @@ class LearnedPressureSolver:
             device=self.device,
             cached_geom=None,
         )
+        _sync_device(self.device)
         t_setup = time.perf_counter() - t0
 
         if self.level == "standalone":

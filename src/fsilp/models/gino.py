@@ -80,8 +80,8 @@ def build_gino_geometry(
     grid_geom = np.stack([gx / L, gy / H, sdf], axis=-1).astype(np.float32)  # (nx, ny, 3)
 
     return {
-        "nx": np.array(nx, dtype=np.int64),
-        "ny": np.array(ny, dtype=np.int64),
+        "nx": int(nx),
+        "ny": int(ny),
         "enc_edge_index": np.vstack([enc_src_a, enc_dst_a]),
         "enc_edge_feats": enc_ef,
         "dec_edge_index": np.vstack([dec_src_a, dec_dst_a]),
